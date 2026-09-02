@@ -37,14 +37,6 @@ print(f"Data loaded successfully! Training feature shape: {X_train.shape}, 10-Fo
 
 def objective_rf(trial):
     params = {
-        'n_estimators': trial.suggest_int('n_estimators', 50, 300),
-        'max_depth': trial.suggest_int('max_depth', 10, 100),
-        'min_samples_split': trial.suggest_int('min_samples_split', 2, 20),
-        'min_samples_leaf': trial.suggest_int('min_samples_leaf', 1, 10),
-        'ccp_alpha': trial.suggest_float('ccp_alpha', 1e-5, 1e-2, log=True),
-        'criterion': trial.suggest_categorical('criterion', ['gini', 'entropy']),
-        'bootstrap': trial.suggest_categorical('bootstrap', [True, False]),
-        'max_features': trial.suggest_categorical('max_features', ['sqrt', 'log2', None]),
         'random_state': 42,
         'n_jobs': 1
     }
@@ -54,13 +46,6 @@ def objective_rf(trial):
 
 def objective_dt(trial):
     params = {
-        'max_depth': trial.suggest_int('max_depth', 10, 100),
-        'min_samples_split': trial.suggest_int('min_samples_split', 2, 20),
-        'min_samples_leaf': trial.suggest_int('min_samples_leaf', 1, 10),
-        'ccp_alpha': trial.suggest_float('ccp_alpha', 1e-5, 1e-2, log=True),
-        'criterion': trial.suggest_categorical('criterion', ['gini', 'entropy']),
-        'splitter': trial.suggest_categorical('splitter', ['best', 'random']),
-        'max_features': trial.suggest_categorical('max_features', ['sqrt', 'log2', None]),
         'random_state': 42
     }
     model = DecisionTreeClassifier(**params)
@@ -69,11 +54,6 @@ def objective_dt(trial):
 
 def objective_knn(trial):
     params = {
-        'n_neighbors': trial.suggest_int('n_neighbors', 3, 30),
-        'weights': trial.suggest_categorical('weights', ['uniform', 'distance']),
-        'algorithm': trial.suggest_categorical('algorithm', ['auto', 'ball_tree', 'kd_tree']),
-        'leaf_size': trial.suggest_int('leaf_size', 10, 100),
-        'p': trial.suggest_int('p', 1, 4),
         'n_jobs': 1
     }
     model = KNeighborsClassifier(**params)
@@ -118,13 +98,6 @@ for model_name, objective_func in fast_tasks.items():
 def objective_mlp(trial):
     layers = trial.suggest_categorical('hidden_layer_sizes', [(64,32), (64, 16)])
     params = {
-        'hidden_layer_sizes': layers,
-        'activation': trial.suggest_categorical('activation', ['relu', 'tanh', 'logistic']),
-        'solver': trial.suggest_categorical('solver', ['adam', 'sgd']),
-        'alpha': trial.suggest_float('alpha', 1e-4, 1e-3, log=True),
-        'learning_rate_init': trial.suggest_float('learning_rate_init', 1e-3, 1e-2, log=True),
-        'max_iter': trial.suggest_int('max_iter', 110, 150),
-        'early_stopping': True,
         'random_state': 42
     }
     model = MLPClassifier(**params)
@@ -133,9 +106,6 @@ def objective_mlp(trial):
 
 def objective_svm(trial):
     params = {
-        'C': trial.suggest_float('C', 100.0, 1000.0, log=True),
-        'kernel': trial.suggest_categorical('kernel', ['linear', 'rbf']),
-        'gamma': trial.suggest_categorical('gamma', 0.1, 1.0, log=True),
         'random_state': 42
     }
     model = SVC(**params)
