@@ -17,48 +17,6 @@ warnings.filterwarnings('ignore')
 TEST_SIZE = 0.3              
 RANDOM_STATE = 42            
 
-RF_N_ESTIMATORS = 287
-RF_MAX_DEPTH = 25
-RF_MIN_SAMPLES_SPLIT = 10
-RF_MIN_SAMPLES_LEAF = 1
-RF_MAX_FEATURES = 'sqrt'
-RF_BOOTSTRAP = False
-RF_CCP_ALPHA = 0.0
-RF_CRITERION = 'gini'
-
-KNN_N_NEIGHBORS = 3
-KNN_WEIGHTS = 'distance'
-KNN_METRIC = 'euclidean'
-KNN_ALGORITHM = 'auto'
-KNN_LEAF_SIZE = 30
-KNN_P = 2
-
-MLP_HIDDEN_LAYERS = (128, 64)
-MLP_ACTIVATION = 'relu'
-MLP_SOLVER = 'adam'
-MLP_ALPHA = 0.000291063591313307
-MLP_LEARNING_RATE_INIT = 0.0030049873591901574
-MLP_MAX_ITER = 173
-MLP_MOMENTUM = 0.9535954961421276 
-MLP_LEARNING_RATE = 'constant'
-MLP_EARLY_STOPPING = True
-
-DT_MAX_DEPTH = 88
-DT_MIN_SAMPLES_SPLIT = 2
-DT_MIN_SAMPLES_LEAF = 2
-DT_MAX_FEATURES = 1.0
-DT_CRITERION = 'gini'
-DT_SPLITTER = 'best'
-DT_CCP_ALPHA = 0.0
-
-SVM_C = 82.78543388872865
-SVM_GAMMA = 2.075176455915079
-SVM_KERNEL = 'rbf'
-SVM_SHRINKING = True
-SVM_PROBABILITY = False
-SVM_TOL = 1e-3
-SVM_MAX_ITER = -1
-
 print("="*80)
 print(" Machine Learning Full Parameter and Academic Dual-Level Indicator Output Framework ")
 print("="*80)
@@ -83,38 +41,26 @@ X_test_scaled = scaler.transform(X_test)
 
 models = {
     "RF": RandomForestClassifier(
-        bootstrap=RF_BOOTSTRAP, ccp_alpha=RF_CCP_ALPHA, criterion=RF_CRITERION,
-        max_depth=RF_MAX_DEPTH, min_samples_leaf=RF_MIN_SAMPLES_LEAF,
-        min_samples_split=RF_MIN_SAMPLES_SPLIT, n_estimators=RF_N_ESTIMATORS,
-        max_features=RF_MAX_FEATURES, random_state=RANDOM_STATE, n_jobs=-1
+        random_state=RANDOM_STATE,
+        n_jobs=-1
     ),
     "KNN": KNeighborsClassifier(
-        algorithm=KNN_ALGORITHM, leaf_size=KNN_LEAF_SIZE, metric=KNN_METRIC,
-        n_neighbors=KNN_N_NEIGHBORS, p=KNN_P, weights=KNN_WEIGHTS, n_jobs=-1
+        n_jobs=-1
     ),
     "MLP": MLPClassifier(
-        activation=MLP_ACTIVATION, alpha=MLP_ALPHA, hidden_layer_sizes=MLP_HIDDEN_LAYERS,
-        max_iter=MLP_MAX_ITER, solver=MLP_SOLVER, momentum=MLP_MOMENTUM,
-        learning_rate_init=MLP_LEARNING_RATE_INIT, learning_rate=MLP_LEARNING_RATE,
-        early_stopping=MLP_EARLY_STOPPING, random_state=RANDOM_STATE
+        random_state=RANDOM_STATE
     ),
     "DT": DecisionTreeClassifier(
-        ccp_alpha=DT_CCP_ALPHA, criterion=DT_CRITERION, max_depth=DT_MAX_DEPTH,
-        min_samples_leaf=DT_MIN_SAMPLES_LEAF, min_samples_split=DT_MIN_SAMPLES_SPLIT,
-        max_features=DT_MAX_FEATURES, splitter=DT_SPLITTER, random_state=RANDOM_STATE
+        random_state=RANDOM_STATE
     ),
     "SVM": SVC(
-        C=SVM_C, kernel=SVM_KERNEL,  gamma=SVM_GAMMA,
-        shrinking=SVM_SHRINKING, probability=SVM_PROBABILITY,
-        tol=SVM_TOL, max_iter=SVM_MAX_ITER, random_state=RANDOM_STATE
+        random_state=RANDOM_STATE
     )
 }
 
 LABEL_MAPPING = {0: 'Auth', 1: 'PM', 2: 'VD'}
 classes = np.unique(y_test)
 class_names = [LABEL_MAPPING.get(int(c), str(c)) for c in classes]
-
-print("\n[1] Training models, please wait...")
 
 table_rows = []
 cms = {}
