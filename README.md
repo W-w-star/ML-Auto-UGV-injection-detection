@@ -25,3 +25,9 @@ This folder contains three snapshots during live detection and decision
 1. Authentic
 2. Authentic injected with PM 
 3. Authentic injected with VD 
+
+### Robustness
+This folder contains the code for robustness evaluation and noise-augmented training of the Random Forest classifier under Gaussian noise.
+
+1. Robustness Evaluation: Evaluates the performance of the developed RF classifier under different SNR levels.
+2. Robustness Training: Evaluates the effectiveness of noise-augmented training in improving the robustness of the RF classifier.
